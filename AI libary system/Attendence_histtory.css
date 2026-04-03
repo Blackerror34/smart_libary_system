@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+body { 
+    font-family: 'Inter', sans-serif; 
+    background-color: #f4f7fa; 
+    padding: 20px; 
+}
+
+.card { 
+    background: white; 
+    border-radius: 12px; 
+    border: 1px solid #edf2f7; 
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); 
+}
+
+.calendar-grid { 
+    display: grid; 
+    grid-template-columns: repeat(7, 1fr); 
+    gap: 8px; 
+}
+
+.day-box { 
+    padding: 12px 4px; 
+    border-radius: 8px; 
+    border: 1px solid #f1f5f9; 
+    font-weight: 700; 
+    position: relative; 
+    transition: 0.3s; 
+    cursor: pointer; 
+    color: #4a5568;
+}
+
+.day-box:hover { 
+    background-color: #ebf4ff; 
+    border-color: #3b82f6; 
+}
+
+.today { 
+    background-color: #2563eb !important; 
+    color: white !important; 
+    box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3); 
+}
+
+/* Status Indicator Dot */
+.day-box::after {
+    content: '';
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin: 4px auto 0;
+    background-color: transparent;
+}
+
+.today::after { background-color: white; }

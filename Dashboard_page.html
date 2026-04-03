@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Premium Student Library Hub - Voice & Mobile Ready</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="Dashboard.css">
+  </head>
+  <body>
+    <div class="sidebar-overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+    <aside class="sidebar" id="sidebar">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+          <div class="logo" style="margin-bottom: 0;"><i class="fas fa-university"></i> <span>StudentHub</span></div>
+          <i class="fas fa-times menu-toggle" onclick="toggleSidebar()" style="font-size: 20px;"></i>
+      </div>
+
+      <div class="sidebar-attn">
+        <div class="attn-ring">88%</div>
+        <p style="font-size: 12px; font-weight: 700">Attendance Score</p>
+      </div>
+
+      <nav>
+        <p class="nav-label">Core Navigation</p>
+        <div class="nav-item active"><div class="left-part"><i class="fas fa-th-large" style="margin-right:10px"></i> Dashboard</div></div>
+
+        <div class="nav-item" onclick="toggleSubMenu('attendanceMenu', this)">
+          <div class="left-part"><i class="fas fa-user-check" style="margin-right:10px"></i> Attendance</div>
+          <i class="fas fa-chevron-down chevron-icon"></i>
+        </div>
+        <ul class="sub-menu" id="attendanceMenu">
+          <li><i class="fas fa-video icon-blue"></i> Real Face Scanning</li>
+          <li><i class="fas fa-toggle-on icon-green"></i> Present or absent</li>
+          <li><i class="fas fa-calendar-alt icon-grey"></i> Calendar</li>
+          <li><i class="fas fa-history icon-grey"></i> Attendance History</li>
+          <li><i class="fas fa-envelope-open-text icon-orange"></i> Leave Request</li>
+          <li><i class="fas fa-user icon-grey"></i> Name</li>
+          <li><i class="fas fa-id-card icon-grey"></i> Roll number</li>
+          <li><i class="fas fa-calendar-day icon-grey"></i> Date</li>
+          <li><i class="fas fa-clock icon-grey"></i> Time</li>
+          <li><i class="fas fa-sign-in-alt icon-blue"></i> Check in or out</li>
+        </ul>
+
+        <div class="nav-item" onclick="toggleSubMenu('ordersMenu', this)">
+          <div class="left-part"><i class="fas fa-shopping-cart" style="margin-right:10px"></i> Orders</div>
+          <i class="fas fa-chevron-down chevron-icon"></i>
+        </div>
+        <ul class="sub-menu" id="ordersMenu">
+          <li><i class="fas fa-plus-circle icon-blue"></i> New order</li>
+          <li><i class="fas fa-user-tag icon-grey"></i> own order</li>
+          <li><i class="fas fa-edit icon-grey"></i> Enter order status</li>
+          <li><i class="fas fa-times-circle icon-red"></i> cancelled order</li>
+          <li><i class="fas fa-list-ul icon-grey"></i> Totall Order</li>
+        </ul>
+
+        <div class="nav-item" onclick="toggleSubMenu('paymentMenu', this)">
+          <div class="left-part"><i class="fas fa-credit-card" style="margin-right:10px"></i> View Payment</div>
+          <i class="fas fa-chevron-down chevron-icon"></i>
+        </div>
+        <ul class="sub-menu" id="paymentMenu">
+          <li><i class="fas fa-file-invoice-dollar icon-blue"></i> View Payments</li>
+          <li><span style="font-weight: 800; color: #6e6e73; width: 18px; display: inline-block; text-align: center;">Rs</span> Fine Payment</li>
+          <li><i class="far fa-clock icon-grey"></i> Due Status</li>
+          <li><i class="fas fa-credit-card icon-grey"></i> Online Payment</li>
+          <li><i class="fas fa-exclamation-circle icon-orange"></i> Payment Pending</li>
+          <li><i class="fas fa-print icon-grey"></i> Download Receipt</li>
+        </ul>
+
+        <p class="nav-label">Library Digital Tools</p>
+        <div class="nav-item" onclick="alert('Scanner Activated...')"><div class="left-part"><i class="fas fa-barcode" style="margin-right:10px"></i> Book Scanner</div></div>
+        <div class="nav-item" onclick="alert('AI Bot: Hello!')"><div class="left-part"><i class="fas fa-robot" style="margin-right:10px"></i> AI Library Bot</div></div>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header>
+        <div class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></div>
+        
+        <div class="search-container">
+          <i class="fas fa-search" style="color: #a1a1a6"></i>
+          <input type="text" id="searchInput" placeholder="Search (Voice enabled)..." />
+          <i class="fas fa-microphone" id="micBtn" style="color: var(--primary-blue); cursor: pointer" onclick="startVoiceSearch()"></i>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <img src="https://ui-avatars.com/api/?name=User&background=dbebff&color=007aff" style="width: 40px; border-radius: 50%" />
+        </div>
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat-card"><p>Catalog</p><h2>2,450</h2></div>
+        <div class="stat-card"><p>Orders</p><h2 style="color:var(--primary-blue)">18</h2></div>
+        <div class="stat-card"><p>Issued</p><h2>05</h2></div>
+        <div class="stat-card"><p>Returned</p><h2 style="color:var(--success-green)">12</h2></div>
+        <div class="stat-card"><p>Pending</p><h2 style="color:var(--pending-orange)">01</h2></div>
+        <div class="stat-card" style="border-bottom: 3px solid var(--cancel-red)"><p>Cancelled</p><h2 style="color:var(--cancel-red)">02</h2></div>
+      </section>
+
+      <div class="guide-box">
+        <h3 style="margin-bottom: 10px">Quick Guide</h3>
+        <p style="color: var(--text-grey); font-size: 14px; line-height: 1.6">
+            Click the <b>Mic icon</b> to search using your voice. On mobile, use the <b>Menu button</b> (top left) to navigate between Attendance, Orders, and Payments.
+        </p>
+      </div>
+    </main>
+
+    <script src="Dashboard.js"></script>
+  </body>
+</html>

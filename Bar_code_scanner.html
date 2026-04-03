@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Scan Book Barcode</title>
+
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <link rel="stylesheet" href="Bar_code_scanner.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Scan Book Barcode</h1>
+
+      <p class="subtitle">Position the barcode inside the frame</p>
+
+      <div id="reader" class="scan-area">
+        <div class="scan-line"></div>
+      </div>
+
+      <div class="result">
+        Scanned Code :
+        <b id="result">None</b>
+      </div>
+
+      <div style="margin-top: 15px">
+        <input id="manual" placeholder="Enter barcode manually" />
+        <button onclick="submitManual()">Submit</button>
+      </div>
+
+      <div style="margin-top: 15px">
+        <button onclick="startScanner()">Start Scanner</button>
+        <button onclick="stopScanner()">Stop Scanner</button>
+      </div>
+    </div>
+
+    <script src="Bar_code_scanner.js"></script>
+  </body>
+</html>

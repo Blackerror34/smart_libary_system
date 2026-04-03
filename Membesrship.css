@@ -1,0 +1,118 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #d8ecff, #eef7ff);
+  padding: 30px;
+  text-align: center;
+}
+
+h1 {
+  color: #0066cc;
+  margin-bottom: 30px;
+}
+
+/* Filters */
+.filters {
+  margin-bottom: 30px;
+}
+
+select {
+  padding: 10px 18px;
+  margin: 10px;
+  border-radius: 20px;
+  border: none;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  font-size: 14px;
+}
+
+/* Plans Container */
+.plans {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+/* Card Style */
+.card {
+  background: white;
+  width: 260px;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  transition: 0.3s;
+  border: 3px solid transparent;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+/* Active Selection */
+.card.active {
+  border: 3px solid #007bff;
+  box-shadow: 0 0 20px rgba(0, 123, 255, 0.4);
+}
+
+.price {
+  font-size: 28px;
+  color: #007bff;
+  margin: 15px 0;
+}
+
+ul {
+  list-style: none;
+  text-align: left;
+  margin-top: 10px;
+}
+
+li {
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+button {
+  margin-top: 15px;
+  background: linear-gradient(90deg, #007bff, #00c6ff);
+  border: none;
+  color: white;
+  padding: 10px 22px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  .plans {
+    gap: 20px;
+  }
+  .card {
+    width: 45%;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 20px;
+  }
+  .card {
+    width: 100%;
+  }
+  h1 {
+    font-size: 22px;
+  }
+  select {
+    width: 90%;
+  }
+}

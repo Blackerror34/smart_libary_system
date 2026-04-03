@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Library - Book Return</title>
+    <link rel="stylesheet" href="Return.css">
+    <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+
+<div class="card">
+    <div class="header">
+        <div class="icon-stack">
+            <div class="sq sq1"></div>
+            <div class="sq sq2"></div>
+            <div class="sq sq3"></div>
+        </div>
+        <h2>Book Return</h2>
+    </div>
+
+    <form id="libraryForm">
+        <div class="row">
+            <div class="form-group col-50">
+                <label>Roll Number</label>
+                <div class="input-wrapper" id="rollBox">
+                    <span>🆔</span>
+                    <input type="text" id="rollNo" placeholder="Roll No" autocomplete="off" required>
+                </div>
+            </div>
+            <div class="form-group col-50">
+                <label>Student Name</label>
+                <div class="input-wrapper bg-gray">
+                    <span>👤</span>
+                    <input type="text" id="stuName" placeholder="Auto Search" readonly>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group col-70">
+                <label>Book ID & Barcode</label>
+                <div class="input-wrapper">
+                    <span>📘</span>
+                    <input type="text" id="bookId" placeholder="Book ID" required>
+                </div>
+            </div>
+            <div class="col-30">
+                <button type="button" class="scan-btn" onclick="startScanner()">
+                    <span>║▌║</span> Scan
+                </button>
+            </div>
+        </div>
+
+        <div id="reader"></div>
+
+        <div class="form-group">
+            <label>Purchase Date</label>
+            <div class="input-wrapper">
+                <span>📅</span>
+                <input type="date" id="pDate" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Return Date</label>
+            <div class="input-wrapper">
+                <span>🕒</span>
+                <input type="date" id="rDate" required>
+            </div>
+        </div>
+
+        <button type="submit" class="return-btn">Return Book</button>
+    </form>
+
+    <div id="resultArea" class="result-section">
+        <div class="result-title">
+            <span>📊</span> Result
+        </div>
+        <div class="result-text">
+            Days Used: <span id="resDays">0</span><br>
+            Fine: ₹<span id="resFine">0</span>
+        </div>
+    </div>
+</div>
+
+<script src="Return.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Library - Login & Password Recovery</title>
+    <link rel="stylesheet" href="Login.css" />
+  </head>
+  <body>
+    <header class="top-header">
+      <div class="logo-icon">📖✨</div>
+      <div class="logo-text">Smart AI Library</div>
+    </header>
+
+    <div class="book" id="login-section">
+      <div class="page left-page">
+        <h1>Welcome<br />Back!</h1>
+        <p>
+          Log in to access your digital shelves, track your reading habits, and
+          explore our advanced voice-controlled search features.
+        </p>
+      </div>
+
+      <div class="page right-page">
+        <div class="role-toggle">
+          <button class="role-btn active" onclick="switchRole('student', this)">
+            Student
+          </button>
+          <button class="role-btn" onclick="switchRole('admin', this)">
+            Admin
+          </button>
+        </div>
+
+        <div class="icon-container">
+          <img
+            id="login-avatar"
+            src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+            alt="User Avatar"
+          />
+        </div>
+
+        <h2 id="form-title">Student Login</h2>
+
+        <form action="#" method="POST">
+          <input
+            type="hidden"
+            id="role-input"
+            name="user_role"
+            value="student"
+          />
+
+          <div class="input-group">
+            <label for="login-id">Username / Email / Mobile Number</label>
+            <input
+              type="text"
+              id="login-id"
+              name="login_id"
+              placeholder="Enter Username, Email, or Mobile"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
+              required
+            />
+          </div>
+
+          <div class="extra-options">
+            <a
+              href="#"
+              class="forgot-pwd-link"
+              onclick="showForgotPassword(event)"
+              >Forgot Password?</a
+            >
+            <a href="#" class="get-otp-link" onclick="requestOTP(event)"
+              >Get OTP Instead</a
+            >
+          </div>
+
+          <button type="submit" class="submit-btn" id="submit-btn">
+            Open Portal
+          </button>
+
+          <button
+            type="button"
+            class="submit-btn face-btn"
+            onclick="startFaceLogin()"
+          >
+            📷 Login with Face ID
+          </button>
+
+          <div class="bottom-link">
+            Don't have an account? <a href="signup.html">Sign up</a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="book" id="forgot-password-section" style="display: none">
+      <div class="page left-page">
+        <h1>Forgot<br />Password?</h1>
+        <p>
+          Don't worry! It happens to the best of us. Just enter your registered
+          Email or Mobile number, and we'll send you a link to reset your
+          password.
+        </p>
+      </div>
+
+      <div class="page right-page">
+        <div class="icon-container">
+          <img
+            id="forgot-avatar"
+            src="https://cdn-icons-png.flaticon.com/512/6195/6195696.png"
+            alt="Lock Icon"
+          />
+        </div>
+
+        <h2>Reset Password</h2>
+        <p class="subtitle">
+          Enter your details to receive an OTP or Reset Link.
+        </p>
+
+        <form action="#" method="POST" onsubmit="return sendResetLink(event);">
+          <div class="input-group">
+            <label for="recovery-id">Email Address or Mobile Number</label>
+            <input
+              type="text"
+              id="recovery-id"
+              name="recovery_id"
+              placeholder="Enter Email or Mobile"
+              required
+            />
+          </div>
+
+          <button type="submit" class="submit-btn red-btn">
+            Send Reset Link
+          </button>
+
+          <div class="bottom-link" style="margin-top: 25px">
+            <a href="#" onclick="showLogin(event)"> &larr; Back to Login </a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="face-modal" id="face-modal">
+      <div class="scanner-wrapper">
+        <video id="webcam" autoplay playsinline></video>
+        <div class="scan-line" id="scan-line"></div>
+      </div>
+      <div class="scan-status-container">
+        <div class="scan-title" id="scan-title">Accessing Camera...</div>
+        <div class="scan-details" id="scan-details">
+          Please look directly at the screen
+        </div>
+      </div>
+      <button class="close-scan" onclick="stopFaceLogin()">Cancel</button>
+    </div>
+
+    <script src="Login.js"></script>
+  </body>
+</html>

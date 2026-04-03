@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Library - Full Portal</title>
+    <link rel="stylesheet" href="Signup.css" />
+  </head>
+  <body>
+    <header class="top-header">
+      <div class="logo-icon">📖✨</div>
+      <div class="logo-text">Smart AI Library</div>
+    </header>
+
+    <div class="book" id="login-section">
+      <div class="page left-page">
+        <h1>Welcome Back!</h1>
+        <p>
+          Log in to access your digital shelves, track your reading habits, and
+          explore our advanced voice-controlled search features.
+        </p>
+      </div>
+
+      <div class="page right-page">
+        <div class="role-toggle">
+          <button
+            class="role-btn active"
+            id="login-student-btn"
+            onclick="switchLoginRole('student', this)"
+          >
+            Student
+          </button>
+          <button
+            class="role-btn"
+            id="login-admin-btn"
+            onclick="switchLoginRole('admin', this)"
+          >
+            Admin
+          </button>
+        </div>
+
+        <div class="login-image-container">
+          <img
+            id="login-avatar"
+            src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+            alt="User Avatar"
+          />
+        </div>
+
+        <h2 id="login-form-title">Student Login</h2>
+
+        <form action="#" method="POST">
+          <input
+            type="hidden"
+            id="login-role-input"
+            name="user_role"
+            value="student"
+          />
+
+          <div class="input-group">
+            <label for="login-id">Username / Email / Mobile Number</label>
+            <input
+              type="text"
+              id="login-id"
+              name="login_id"
+              placeholder="Enter Username, Email, or Mobile"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="login-password">Password</label>
+            <input
+              type="password"
+              id="login-password"
+              name="password"
+              placeholder="Enter your password"
+              required
+            />
+          </div>
+
+          <div class="extra-options">
+            <a
+              href="#"
+              class="forgot-pwd"
+              onclick="showSection('forgot-password-section', event)"
+              >Forgot Password?</a
+            >
+            <a href="#" class="get-otp" onclick="requestOTP(event)"
+              >Get OTP Instead</a
+            >
+          </div>
+
+          <button type="submit" class="submit-btn" id="login-submit-btn">
+            Open Student Portal
+          </button>
+
+          <div class="signup-link">
+            Don't have an account?
+            <a href="#" onclick="showSection('signup-section', event)"
+              >Sign up</a
+            >
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="book" id="forgot-password-section" style="display: none">
+      <div class="page left-page">
+        <h1>Forgot Password?</h1>
+        <p>
+          Don't worry! It happens to the best of us. Just enter your registered
+          Email or Mobile number, and we'll send you a link to reset your
+          password.
+        </p>
+      </div>
+
+      <div class="page right-page">
+        <div class="login-image-container">
+          <img
+            id="forgot-avatar"
+            src="https://cdn-icons-png.flaticon.com/512/6195/6195696.png"
+            alt="Forgot Password Lock"
+          />
+        </div>
+
+        <h2>Reset Password</h2>
+        <p class="subtitle">
+          Enter your details to receive an OTP or Reset Link.
+        </p>
+
+        <form action="#" method="POST" onsubmit="return sendResetLink(event);">
+          <div class="input-group">
+            <label for="recovery-id">Email Address or Mobile Number</label>
+            <input
+              type="text"
+              id="recovery-id"
+              name="recovery_id"
+              placeholder="Enter Email or Mobile"
+              required
+            />
+          </div>
+
+          <button type="submit" class="submit-btn red-btn">
+            Send Reset Link
+          </button>
+
+          <div class="back-link">
+            <a href="#" onclick="showSection('login-section', event)">
+              <span>&#8592;</span> Back to Login
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="book" id="signup-section" style="display: none">
+      <div class="page left-page">
+        <h1>Smart AI Library</h1>
+        <p>
+          Welcome to the future of reading. Create an account to access your
+          digital shelves, track your reading habits, and use voice-controlled
+          search.
+        </p>
+      </div>
+
+      <div class="page right-page">
+        <div class="role-toggle">
+          <button
+            class="role-btn active"
+            onclick="switchSignupRole('student', this)"
+          >
+            Student
+          </button>
+          <button class="role-btn" onclick="switchSignupRole('admin', this)">
+            Admin
+          </button>
+        </div>
+
+        <h2 id="signup-form-title">Student Signup</h2>
+
+        <form
+          id="signupForm"
+          action="#"
+          method="POST"
+          onsubmit="return validateSignupForm(event);"
+        >
+          <input
+            type="hidden"
+            id="signup-role-input"
+            name="user_role"
+            value="student"
+          />
+
+          <div class="form-row">
+            <div class="input-group">
+              <label for="fname">First Name</label>
+              <input
+                type="text"
+                id="fname"
+                name="fname"
+                placeholder="First Name"
+                required
+              />
+            </div>
+            <div class="input-group">
+              <label for="lname">Last Name</label>
+              <input
+                type="text"
+                id="lname"
+                name="lname"
+                placeholder="Last Name"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-row student-only">
+            <div class="input-group">
+              <label for="rollnumber">Roll Number</label>
+              <input
+                type="text"
+                id="rollnumber"
+                name="rollnumber"
+                placeholder="Enter Roll Number"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="input-group">
+              <label for="email">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Email ID"
+                required
+              />
+            </div>
+            <div class="input-group">
+              <label for="gender">Gender</label>
+              <select id="gender" name="gender" required>
+                <option value="" disabled selected>Select Gender</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="input-group">
+              <label for="dob">Date of Birth</label>
+              <input type="date" id="dob" name="dob" required />
+            </div>
+            <div class="input-group">
+              <label for="country">Country</label>
+              <select id="country" name="country" required></select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="input-group">
+              <label for="mobile">Mobile Number</label>
+              <div class="phone-group">
+                <input
+                  type="text"
+                  id="country-code"
+                  name="country_code"
+                  value="+91"
+                  readonly
+                />
+                <input
+                  type="tel"
+                  id="mobile"
+                  name="mobile"
+                  placeholder="Mobile Number"
+                  required
+                />
+              </div>
+            </div>
+            <div class="input-group">
+              <label for="language">Preferred Language</label>
+              <select id="language" name="language" required>
+                <option value="" disabled selected>Select Language</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="input-group">
+              <label id="photo-label" for="profile-photo"
+                >Upload Student Photo</label
+              >
+              <input
+                type="file"
+                id="profile-photo"
+                name="profile_photo"
+                accept="image/*"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-row student-only">
+            <div class="input-group">
+              <label for="course">Course</label>
+              <select id="course" name="course" required>
+                <option value="" disabled selected>Select Course</option>
+                <option value="BE">B.E.</option>
+                <option value="BTech">B.Tech</option>
+                <option value="BSc">B.Sc.</option>
+                <option value="BCom">B.Com</option>
+                <option value="BA">B.A.</option>
+                <option value="ME">M.E. / M.Tech</option>
+                <option value="MBA">MBA</option>
+                <option value="MCA">MCA</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label for="department">Department</label>
+              <select id="department" name="department" required>
+                <option value="" disabled selected>Select Department</option>
+                <option value="CSE">Computer Science & Engg</option>
+                <option value="ECE">Electronics & Comm Engg</option>
+                <option value="MECH">Mechanical Engg</option>
+                <option value="CIVIL">Civil Engg</option>
+                <option value="IT">Information Technology</option>
+                <option value="EEE">Electrical & Electronics Engg</option>
+                <option value="ARTS">Arts & Science</option>
+                <option value="COMMERCE">Commerce</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="input-group">
+              <label for="signup-password">Create Password</label>
+              <input
+                type="password"
+                id="signup-password"
+                name="password"
+                placeholder="Password"
+                required
+              />
+            </div>
+            <div class="input-group">
+              <label for="signup-confirm-password">Confirm Password</label>
+              <input
+                type="password"
+                id="signup-confirm-password"
+                name="confirm-password"
+                placeholder="Confirm Password"
+                required
+              />
+            </div>
+          </div>
+
+          <p id="signup-error-msg">Passwords do not match!</p>
+
+          <button type="submit" class="submit-btn" id="signup-submit-btn">
+            Create Student Account
+          </button>
+
+          <div class="login-link">
+            Already have an account?
+            <a href="#" onclick="showSection('login-section', event)"
+              >Log in here</a
+            >
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="signup.js"></script>
+  </body>
+</html>

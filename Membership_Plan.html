@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Library Membership</title>
+    <link rel="stylesheet" href="Membesrship.css" />
+  </head>
+
+  <body>
+    <h1>Smart Library Membership Plans</h1>
+
+    <div class="filters">
+      <select id="country">
+        <option value="india">Indian (₹)</option>
+        <option value="foreign">Foreign ($)</option>
+      </select>
+
+      <select id="planType">
+        <option value="monthly">Monthly</option>
+        <option value="yearly">Yearly</option>
+      </select>
+    </div>
+
+    <div class="plans">
+      <div class="card" onclick="selectPlan(this)">
+        <h2>Free Plan</h2>
+        <p class="price" id="freePrice">₹0</p>
+        <ul>
+          <li>Access limited books</li>
+          <li>Search books</li>
+          <li>View book details</li>
+          <li>Student dashboard</li>
+          <li>Library news alerts</li>
+          <li>Check availability</li>
+          <li>Basic account</li>
+          <li>Email notification</li>
+          <li>Preview books</li>
+          <li>Community access</li>
+        </ul>
+        <button>Start Free</button>
+      </div>
+
+      <div class="card" onclick="selectPlan(this)">
+        <h2>Basic</h2>
+        <p class="price" id="basicPrice">₹199</p>
+        <ul>
+          <li>Access 100 books</li>
+          <li>Book reservation</li>
+          <li>Email reminders</li>
+          <li>Late return alerts</li>
+          <li>AI recommendation</li>
+          <li>Borrow tracking</li>
+          <li>Reading history</li>
+          <li>Mobile dashboard</li>
+          <li>Wishlist books</li>
+          <li>Student support</li>
+        </ul>
+        <button>Choose Plan</button>
+      </div>
+
+      <div class="card" onclick="selectPlan(this)">
+        <h2>Pro</h2>
+        <p class="price" id="proPrice">₹399</p>
+        <ul>
+          <li>Access 500 books</li>
+          <li>SMS notification</li>
+          <li>AI book suggestions</li>
+          <li>Advanced search</li>
+          <li>Priority reservation</li>
+          <li>Fine calculator</li>
+          <li>Digital library</li>
+          <li>Reading analytics</li>
+          <li>Return reminders</li>
+          <li>Priority support</li>
+        </ul>
+        <button>Choose Plan</button>
+      </div>
+
+      <div class="card" onclick="selectPlan(this)">
+        <h2>Premium</h2>
+        <p class="price" id="premiumPrice">₹699</p>
+        <ul>
+          <li>Unlimited books</li>
+          <li>AI smart assistant</li>
+          <li>24/7 support</li>
+          <li>Unlimited reservations</li>
+          <li>AI reading suggestions</li>
+          <li>Online fine payment</li>
+          <li>Full digital library</li>
+          <li>Advanced analytics</li>
+          <li>Priority borrowing</li>
+          <li>Premium dashboard</li>
+        </ul>
+        <button>Choose Plan</button>
+      </div>
+    </div>
+
+    <script src="Memebsership.js"></script>
+  </body>
+</html>

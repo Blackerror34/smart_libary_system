@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Mega Portal | Global Registration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Registration.css">
+</head>
+<body>
+
+<div class="container">
+    <header><h1>AI MEGA PORTAL</h1></header>
+
+    <div class="form-body">
+        <form onsubmit="handleRegistration(event)">
+            
+            <div class="upload-row">
+                <div class="profile-pic">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" id="p_preview">
+                    <label for="p_file" class="cam-btn"><i class="fas fa-camera"></i></label>
+                    <input type="file" id="p_file" hidden accept="image/*" onchange="readImg(this, 'p_preview')" required>
+                </div>
+                <div class="id-card-box" onclick="document.getElementById('id_file').click()">
+                    <div id="id_ui"><i class="fas fa-id-card fa-2x" style="color:#ddd"></i></div>
+                    <span style="font-size: 11px; margin-top: 8px; font-weight: 600; color: #888;">Upload Official ID Card</span>
+                    <input type="file" id="id_file" hidden accept="image/*" onchange="readID(this)" required>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label>First Name</label>
+                    <div class="input-group"><i class="fas fa-user"></i><input type="text" placeholder="John" required></div>
+                </div>
+                <div class="field">
+                    <label>Last Name</label>
+                    <div class="input-group"><i class="fas fa-user"></i><input type="text" placeholder="Doe" required></div>
+                </div>
+
+                <div class="field">
+                    <label>Roll Number / Registration No</label>
+                    <div class="input-group"><i class="fas fa-id-badge"></i><input type="text" placeholder="e.g. 26CS101" required></div>
+                </div>
+                <div class="field">
+                    <label>Date of Birth</label>
+                    <div class="input-group"><i class="fas fa-calendar-day"></i><input type="date" required></div>
+                </div>
+
+                <div class="field">
+                    <label>Gender</label>
+                    <div class="input-group">
+                        <i class="fas fa-venus-mars"></i>
+                        <select required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Email ID</label>
+                    <div class="input-group"><i class="fas fa-envelope"></i><input type="email" placeholder="example@mail.com" required></div>
+                </div>
+
+                <div class="field">
+                    <label>Father's Name</label>
+                    <div class="input-group"><i class="fas fa-male"></i><input type="text" placeholder="Father's Full Name" required></div>
+                </div>
+                <div class="field">
+                    <label>Mother's Name</label>
+                    <div class="input-group"><i class="fas fa-female"></i><input type="text" placeholder="Mother's Full Name" required></div>
+                </div>
+
+                <div class="field">
+                    <label>Course Category</label>
+                    <div class="input-group">
+                        <i class="fas fa-university"></i>
+                        <select id="cat_sel" onchange="loadCourses()" required>
+                            <option value="">-- Select --</option>
+                            <option value="eng">Engineering (43)</option>
+                            <option value="sci">Science (45)</option>
+                            <option value="mgt">Management (12)</option>
+                            <option value="com">Commerce (16)</option>
+                            <option value="art">Arts (15)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Department / Specific Course</label>
+                    <div class="input-group">
+                        <i class="fas fa-graduation-cap"></i>
+                        <select id="course_sel" required><option value="">-- Choose Category --</option></select>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Country</label>
+                    <div class="input-group">
+                        <i class="fas fa-globe-asia"></i>
+                        <select id="country_list" onchange="setDial()" required></select>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Mobile Number</label>
+                    <div style="display:flex; gap:8px;">
+                        <input type="text" id="dial_code" readonly style="width:70px; border-radius:10px; border:1.5px solid var(--border); text-align:center; font-size:13px; background:#f5f5f7;">
+                        <div class="input-group" style="flex:1"><i class="fas fa-phone"></i><input type="tel" id="mobile" placeholder="Phone" required></div>
+                    </div>
+                    <button type="button" onclick="sendOTP()" class="otp-link">SEND VERIFICATION OTP</button>
+                    <div class="otp-box" id="otp_area">
+                        <input type="text" id="otp_val" placeholder="OTP">
+                        <button type="button" onclick="verifyOTP()">VERIFY</button>
+                    </div>
+                    <span id="v_badge" class="verified-msg">✓ Phone Verified</span>
+                </div>
+
+                <div class="field">
+                    <label>City</label>
+                    <div class="input-group"><i class="fas fa-city"></i><input type="text" placeholder="Salem" required></div>
+                </div>
+                <div class="field">
+                    <label>Full Address</label>
+                    <div class="input-group"><i class="fas fa-map-marker-alt"></i><input type="text" placeholder="Street, Pincode" required></div>
+                </div>
+
+                <div class="field">
+                    <label>Create Password</label>
+                    <div class="input-group"><i class="fas fa-lock"></i><input type="password" id="p1" placeholder="••••••••" required></div>
+                </div>
+                <div class="field">
+                    <label>Confirm Password</label>
+                    <div class="input-group"><i class="fas fa-shield-alt"></i><input type="password" id="p2" placeholder="••••••••" required></div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="button" class="btn btn-face" onclick="openFaceScan()">
+                    <i class="fas fa-user-astronaut"></i> Face Registration
+                </button>
+                <button type="submit" class="btn btn-submit">Complete Registration</button>
+            </div>
+            <center><p id="face_badge" class="verified-msg" style="margin-top:15px;">✓ Face Biometric Enrolled</p></center>
+
+        </form>
+    </div>
+</div>
+
+<div class="modal" id="fModal">
+    <div class="modal-box">
+        <div class="video-cont"><video id="web" autoplay playsinline></video><div class="scan-line"></div></div>
+        <h3 id="st_txt">Initializing Camera...</h3>
+        <button onclick="closeFace()" class="btn-cancel">Cancel</button>
+    </div>
+</div>
+
+<script src="Registration.js"></script>
+</body>
+</html>
